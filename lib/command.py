@@ -476,9 +476,8 @@ class Command(object):
             with open(
                 self._output_file, mode="r", encoding=self._tool.output.codec
             ) as tmpfile:
-                outlines = [line.replace("\r\n", "\n") for line in tmpfile]
-                # debug.log(outstring)
-            self.write(outlines)
+                output = tmpfile.read()
+            self.write(output)
 
     def _clean(self):
         if self._input_file:
